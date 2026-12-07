@@ -31,4 +31,5 @@ func main() {
 
 	fmt.Println(Min(arr))
 	fmt.Println(Max(arr))
+
 }
