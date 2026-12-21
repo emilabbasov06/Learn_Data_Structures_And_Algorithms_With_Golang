@@ -8,7 +8,7 @@ func selectionSort(arr []int) {
 	for i := range l {
 		minIdx := i
 		for j := i + 1; j < l; j++ {
-			if arr[j] < arr[i] {
+			if arr[j] < arr[minIdx] {
 				minIdx = j
 			}
 		}
