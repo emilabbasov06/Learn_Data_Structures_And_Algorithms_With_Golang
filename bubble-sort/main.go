@@ -3,12 +3,12 @@ package main
 import "fmt"
 
 func bubbleSort(arr []int) {
-	length := len(arr)
+	length := len(arr) - 1
 
 	swapped := true
 	for swapped {
 		swapped = false
-		for i := range length - 1 {
+		for i := range length {
 			if arr[i+1] < arr[i] {
 				temp := arr[i]
 				arr[i] = arr[i+1]
