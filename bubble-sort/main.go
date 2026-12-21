@@ -10,9 +10,7 @@ func bubbleSort(arr []int) {
 		sorted = true
 		for i := range length {
 			if arr[i+1] < arr[i] {
-				temp := arr[i]
-				arr[i] = arr[i+1]
-				arr[i+1] = temp
+				arr[i], arr[i+1] = arr[i+1], arr[i]
 				sorted = false
 			}
 		}
