@@ -4,16 +4,15 @@ import "fmt"
 
 func bubbleSort(arr []int) {
 	length := len(arr) - 1
+	sorted := false
 
-	swapped := true
-	for swapped {
-		swapped = false
+	for !sorted {
+		sorted = true
 		for i := range length {
 			if arr[i+1] < arr[i] {
 				temp := arr[i]
 				arr[i] = arr[i+1]
 				arr[i+1] = temp
-				swapped = true
 			}
 		}
 	}
