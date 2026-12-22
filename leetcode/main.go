@@ -1,33 +1,28 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
-var vocab = map[string]int{
-	"I": 1,
-	"V": 5,
-	"X": 10,
-	"L": 50,
-	"C": 100,
-	"D": 500,
-	"M": 1000,
-}
+func longestCommonPrefix(strs []string) string {
+	if len(strs) == 0 {
+		return ""
+	}
 
-func romanToInt(s string) int {
-	total := 0
-	length := len(s)
+	for i := range len(strs) {
+		char := strs[0][i]
 
-	for i := range length {
-		curr := vocab[string(s[i])]
-		if i+1 < length && curr < vocab[string(s[i+1])] {
-			total -= curr
-		} else {
-			total += curr
+		for j := 1; j < len(strs); j++ {
+			if i == len(strs[j]) || strs[j][i] != char {
+				return strs[0][:i]
+			}
 		}
 	}
 
-	return total
+	return strs[0]
 }
 
 func main() {
-	fmt.Println(romanToInt("LVIII"))
+	strs := []string{"flower", "flight", "flow"}
+	fmt.Println(longestCommonPrefix(strs))
 }
