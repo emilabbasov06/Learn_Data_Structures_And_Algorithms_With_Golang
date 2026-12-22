@@ -12,7 +12,7 @@ func longestCommonPrefix(strs []string) string {
 	for i := range len(strs) {
 		char := strs[0][i]
 
-		for j := 1; j < len(strs); j++ {
+		for j := 1; j < len(strs[0]); j++ {
 			if i == len(strs[j]) || strs[j][i] != char {
 				return strs[0][:i]
 			}
