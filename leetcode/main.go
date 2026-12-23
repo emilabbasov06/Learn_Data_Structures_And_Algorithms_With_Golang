@@ -2,38 +2,24 @@ package main
 
 import "fmt"
 
-var values = map[rune]rune{
-	')': '(',
-	']': '[',
-	'}': '{',
-}
+func removeDuplicates(nums []int) int {
+	if len(nums) == 0 {
+		return 0
+	}
 
-func isValid(s string) bool {
-	stack := make([]rune, 0)
+	k := 1
 
-	for _, char := range s {
-		open, isClose := values[char]
-
-		if !isClose {
-			stack = append(stack, char)
-		}
-
-		if len(stack) == 0 {
-			return false
-		}
-
-		lastOpen := stack[len(stack)-1]
-		stack = stack[:len(stack)-1]
-
-		if lastOpen != open {
-			return false
+	for i := 1; i < len(nums); i++ {
+		if nums[i] != nums[i-1] {
+			nums[k] = nums[i]
+			k++
 		}
 	}
 
-	return len(stack) == 0
-	return false
+	return k
 }
 
 func main() {
-	fmt.Println(isValid("([)]"))
+	nums := []int{0, 0, 1, 1, 1, 2, 2, 3, 3, 4}
+	fmt.Println(removeDuplicates(nums))
 }
