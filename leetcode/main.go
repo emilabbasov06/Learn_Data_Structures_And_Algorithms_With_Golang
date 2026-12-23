@@ -1,25 +1,50 @@
 package main
 
-import "fmt"
-
-func removeDuplicates(nums []int) int {
-	if len(nums) == 0 {
-		return 0
+/**
+ * Definition for a binary tree node.
+ * type TreeNode struct {
+ *     Val int
+ *     Left *TreeNode
+ *     Right *TreeNode
+ * }
+ */
+func isSameTree(p *TreeNode, q *TreeNode) bool {
+	if p == nil && q == nil {
+		return true
 	}
 
-	k := 1
-
-	for i := 1; i < len(nums); i++ {
-		if nums[i] != nums[i-1] {
-			nums[k] = nums[i]
-			k++
-		}
+	if p == nil || q == nil {
+		return false
 	}
 
-	return k
-}
+	if p.Val != q.Val {
+		return false
+	}
 
-func main() {
-	nums := []int{0, 0, 1, 1, 1, 2, 2, 3, 3, 4}
-	fmt.Println(removeDuplicates(nums))
+	return (isSameTree(p.Left, q.Left) && isSameTree(p.Right, q.Right))
+
+	// left := false
+	// right := false
+
+	// for nodeP := p; nodeP != nil; nodeP = nodeP.Left {
+	//     for nodeQ := q; nodeQ != nil; nodeQ = nodeQ.Left {
+	//         if nodeP.Val == nodeQ.Val {
+	//             left = true
+	//         }
+	//     }
+	// }
+
+	// for nodeP := p; nodeP != nil; nodeP = nodeP.Right {
+	//     for nodeQ := q; nodeQ != nil; nodeQ = nodeQ.Right {
+	//         if nodeP.Val == nodeQ.Val {
+	//             right = true
+	//         }
+	//     }
+	// }
+
+	// if left && right {
+	//     return true
+	// }
+
+	// return false
 }
