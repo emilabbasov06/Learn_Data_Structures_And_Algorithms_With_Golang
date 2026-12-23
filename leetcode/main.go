@@ -1,28 +1,39 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
-func longestCommonPrefix(strs []string) string {
-	if len(strs) == 0 {
-		return ""
-	}
+var values = map[rune]rune{
+	')': '(',
+	']': '[',
+	'}': '{',
+}
 
-	for i := range len(strs) {
-		char := strs[0][i]
+func isValid(s string) bool {
+	stack := make([]rune, 0)
 
-		for j := 1; j < len(strs[0]); j++ {
-			if i == len(strs[j]) || strs[j][i] != char {
-				return strs[0][:i]
-			}
+	for _, char := range s {
+		open, isClose := values[char]
+
+		if !isClose {
+			stack = append(stack, char)
+		}
+
+		if len(stack) == 0 {
+			return false
+		}
+
+		lastOpen := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+
+		if lastOpen != open {
+			return false
 		}
 	}
 
-	return strs[0]
+	return len(stack) == 0
+	return false
 }
 
 func main() {
-	strs := []string{"flower", "flight", "flow"}
-	fmt.Println(longestCommonPrefix(strs))
+	fmt.Println(isValid("([)]"))
 }
